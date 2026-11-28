@@ -29,3 +29,24 @@
 #    - if invalid: print "Invalid choice" and skip to the next iteration
 # 4. If the user selects "Quit" -> break the loop and exit;
 #    otherwise go back to step 2
+
+lists = [
+  {"title": "To Do", "id":1},
+  {"title": "In Progress", "id":2},
+  {"title": "Done", "id":3},
+]
+
+cards = [
+    {"id": 1, "title": "Finish the plan", "list_id":1 },
+    {"id": 2, "title": "Create repo", "list_id":3 },
+]
+
+def show_board(lists, cards):
+    for column in lists:
+        print(column["title"])
+        for card in cards:
+            if card["list_id"] == column["id"]:
+                print(f" - [{card['id']}] {card['title']}")
+show_board(lists, cards)                
+                
+
