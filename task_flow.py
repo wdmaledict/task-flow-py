@@ -47,6 +47,22 @@ def show_board(lists, cards):
         for card in cards:
             if card["list_id"] == column["id"]:
                 print(f" - [{card['id']}] {card['title']}")
-show_board(lists, cards)                
-                
 
+def show_menu():
+    print()
+    print("--Menu--")
+    print("0", "Quit")
+
+while True:
+    print()
+    show_board(lists, cards)
+    show_menu()             
+                
+    choice = input("Choose an option: ").strip().lower()
+    if choice in ("0", "quit"):
+        print("Exiting program")
+        break
+    else:
+        print("Invalid choice")    
+
+  
