@@ -31,15 +31,16 @@
 #    otherwise go back to step 2
 
 lists = [
-  {"title": "To Do", "id":1},
-  {"title": "In Progress", "id":2},
-  {"title": "Done", "id":3},
+    {"title": "To Do", "id": 1},
+    {"title": "In Progress", "id": 2},
+    {"title": "Done", "id": 3},
 ]
 
 cards = [
-    {"id": 1, "title": "Finish the plan", "list_id":1 },
-    {"id": 2, "title": "Create repo", "list_id":3 },
+    {"id": 1, "title": "Finish the plan", "list_id": 1},
+    {"id": 2, "title": "Create repo", "list_id": 3},
 ]
+
 
 def show_board(lists, cards):
     for column in lists:
@@ -48,11 +49,18 @@ def show_board(lists, cards):
             if card["list_id"] == column["id"]:
                 print(f" - [{card['id']}] {card['title']}")
 
+
 def show_menu():
     print()
     print("--Menu--")
     print("1. Create card")
-    print("0", "Quit")
+    print("2. Move card")
+    print("0. Quit")
+
+def show_lists(lists):
+    print("Available lists!")
+    for column in lists:
+        print(f"[{column['id']}] [{column['title']}]")
 
 # create_card
 # INPUT:
@@ -66,15 +74,13 @@ def show_menu():
 def create_card():
     title = input("Please enter card title: ").strip()
 
-    print("Available lists!")
-    for column in lists:
-        print(f"[{column['id']}] [{column['title']}]")
+    show_lists(lists)
 
-    list_id = int(input("Enter list number: "))    
+    list_id = int(input("Enter list number: "))
 
     max_id = 0
     for card in cards:
-        if card["id"] > max_id:  
+        if card["id"] > max_id:
             max_id = card["id"]
 
     new_id = max_id + 1
@@ -86,19 +92,52 @@ def create_card():
     cards.append(new_card)
     print("Card created!")
 
+
+# move_card
+# INPUT:
+#   - card_id (the user selects which card to move by its ID/number shown on the board)
+#   - target_list_id (the available lists with their IDs are shown, and the user selects the destination list ID)
+# PROCESSING:
+#   - searches through cards to find the dictionary matching card_id
+#   - updates that card's "list_id" to target_list_id
+# OUTPUT:
+#   - prints a confirmation message or an error message if the card or list ID is not found
+def move_card():
+    print("Available cards:")
+    for card in cards:
+        print(f"[{card['id']}] {card['title']}")
+
+    card_id = int(input("Enter card number to move: "))
+
+    card_to_move = None
+    for card in cards:
+        if card["id"] == card_id:
+            card_to_move = card
+            break
+
+    if card_to_move is None:
+        print("Card is not found")
+        return    
+
+    show_lists(lists)
+
+    target_list_id = int(input("Enter target list number: "))
+    card_to_move["list_id"] = target_list_id
+    print("Card moved")
+
+
 while True:
     print()
     show_board(lists, cards)
-    show_menu()            
-                
+    show_menu()
+
     choice = input("Choose an option: ").strip().lower()
     if choice in ("0", "quit"):
         print("Exiting program...")
         break
     elif choice == "1":
         create_card()
+    elif choice == "2":
+        move_card()
     else:
-        print("Invalid choice")    
-
-
-  
+        print("Invalid choice")
