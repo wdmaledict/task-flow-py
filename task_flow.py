@@ -51,18 +51,54 @@ def show_board(lists, cards):
 def show_menu():
     print()
     print("--Menu--")
+    print("1. Create card")
     print("0", "Quit")
+
+# create_card
+# INPUT:
+#   - card title (the user types the title/text for the new card)
+#   - list_id (the available lists/columns with their IDs are shown first, and the user enters the target list ID)
+# PROCESSING:
+#   - generates a new unique card id
+#   - creates a new card dictionary and appends it to the cards list
+# OUTPUT:
+#   - prints a confirmation message and displays the updated board
+def create_card():
+    title = input("Please enter card title: ").strip()
+
+    print("Available lists!")
+    for column in lists:
+        print(f"[{column['id']}] [{column['title']}]")
+
+    list_id = int(input("Enter list number: "))    
+
+    max_id = 0
+    for card in cards:
+        if card["id"] > max_id:  
+            max_id = card["id"]
+
+    new_id = max_id + 1
+    new_card = {
+        "id": new_id,
+        "title": title,
+        "list_id": list_id,
+    }
+    cards.append(new_card)
+    print("Card created!")
 
 while True:
     print()
     show_board(lists, cards)
-    show_menu()             
+    show_menu()            
                 
     choice = input("Choose an option: ").strip().lower()
     if choice in ("0", "quit"):
-        print("Exiting program")
+        print("Exiting program...")
         break
+    elif choice == "1":
+        create_card()
     else:
         print("Invalid choice")    
+
 
   
