@@ -56,11 +56,12 @@ def show_menu():
     print("1. Create card")
     print("2. Move card")
     print("3. Delete card")
+    print("4. Update card")
     print("0. Quit")
 
 
 def select_card(cards, action):
-    card_id = int(input(f"Enter card number for {action}: "))
+    card_id = int(input(f"Enter card number to {action}: "))
 
     for card in cards:
         if card["id"] == card_id:
@@ -137,9 +138,50 @@ def move_card():
     print("Card moved")
 
 
+# delete_card
+# INPUT:
+#   - available cards are shown first, then the user enters the card ID to delete
+# PROCESSING:
+#   - searches for the card matching the entered ID
+#   - if the card is not found (None), prints an error message and exits early
+#   - if found, removes the card dictionary from the cards list
+# OUTPUT:
+#   - prints "Card is not found" or "Card deleted"
 def delete_card():
-
     show_cards(cards)
+
+    card_to_delete = select_card(cards, "delete")
+
+    if card_to_delete is None:
+        print("Card is not found")
+        return
+
+    cards.remove(card_to_delete)
+    print("Card deleted")
+
+
+# update_card
+# INPUT:
+#   - available cards are shown first, then the user enters the card ID to update
+#   - the user enters the new card title
+# PROCESSING:
+#   - searches for the card matching the entered ID
+#   - if the card is not found (None), prints an error message and exits early
+#   - if found, replaces the card's "title" with the new title
+# OUTPUT:
+#   - prints "Card is not found" or "Card updated"
+def update_card():
+    show_cards(cards)
+
+    card_to_update = select_card(cards, "update")
+
+    if card_to_update is None:
+        print("Card is not found")
+        return
+
+    new_title = input("Enter new card title: ").strip()
+    card_to_update["title"] = new_title
+    print("Card updated")
 
 
 while True:
@@ -157,5 +199,7 @@ while True:
         move_card()
     elif choice == "3":
         delete_card()
+    elif choice == "4":
+        update_card()
     else:
         print("Invalid choice")
