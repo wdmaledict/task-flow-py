@@ -57,6 +57,7 @@ def show_menu():
     print("2. Move card")
     print("3. Delete card")
     print("4. Update card")
+    print("5. Create list")
     print("0. Quit")
 
 
@@ -183,6 +184,31 @@ def update_card():
     card_to_update["title"] = new_title
     print("Card updated")
 
+# create_list
+# INPUT:
+#   - user enters the list title via input() (trimmed with .strip())
+# PROCESSING:
+#   - finds the highest existing list ID in lists
+#   - creates a new list dictionary with "id" and "title"
+#   - appends the new list dictionary to lists
+# OUTPUT:
+#   - prints "List created!" and updates lists in place with the new list
+def create_list():
+    title = input("Please enter list title: ").strip()
+
+    max_id = 0
+    for column in lists:
+        if column["id"] > max_id:
+            max_id = column["id"]
+
+    new_id = max_id + 1
+    new_list = {
+        "id": new_id,
+        "title": title,
+    }
+    lists.append(new_list)
+    print("List created!")
+
 
 while True:
     print()
@@ -201,5 +227,7 @@ while True:
         delete_card()
     elif choice == "4":
         update_card()
+    elif choice == "5":
+        create_list()
     else:
         print("Invalid choice")
