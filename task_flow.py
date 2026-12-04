@@ -55,12 +55,31 @@ def show_menu():
     print("--Menu--")
     print("1. Create card")
     print("2. Move card")
+    print("3. Delete card")
     print("0. Quit")
+
+
+def select_card(cards, action):
+    card_id = int(input(f"Enter card number for {action}: "))
+
+    for card in cards:
+        if card["id"] == card_id:
+            return card
+
+    return None
+
 
 def show_lists(lists):
     print("Available lists!")
     for column in lists:
         print(f"[{column['id']}] [{column['title']}]")
+
+
+def show_cards(cards):
+    print("Available cards!")
+    for card in cards:
+        print(f"[{card['id']}] [{card['title']}]")
+
 
 # create_card
 # INPUT:
@@ -103,27 +122,24 @@ def create_card():
 # OUTPUT:
 #   - prints a confirmation message or an error message if the card or list ID is not found
 def move_card():
-    print("Available cards:")
-    for card in cards:
-        print(f"[{card['id']}] {card['title']}")
+    show_cards(cards)
 
-    card_id = int(input("Enter card number to move: "))
-
-    card_to_move = None
-    for card in cards:
-        if card["id"] == card_id:
-            card_to_move = card
-            break
+    card_to_move = select_card(cards, "move")
 
     if card_to_move is None:
         print("Card is not found")
-        return    
+        return
 
     show_lists(lists)
 
     target_list_id = int(input("Enter target list number: "))
     card_to_move["list_id"] = target_list_id
     print("Card moved")
+
+
+def delete_card():
+
+    show_cards(cards)
 
 
 while True:
@@ -139,5 +155,7 @@ while True:
         create_card()
     elif choice == "2":
         move_card()
+    elif choice == "3":
+        delete_card()
     else:
         print("Invalid choice")
