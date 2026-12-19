@@ -260,24 +260,36 @@ def create_list():
     print("List created!")
 
 
-while True:
-    print()
-    show_board(lists, cards)
-    show_menu()
+# main
+# INPUT:
+#   - menu choice entered by the user
+# PROCESSING:
+#   - runs the board display, menu, and action dispatch loop until quit
+# OUTPUT:
+#   - prints board, menus, action results, and exit message
+def main():
+    while True:
+        print()
+        show_board(lists, cards)
+        show_menu()
 
-    choice = input("Choose an option: ").strip().lower()
-    if choice in ("0", "quit"):
-        print("Exiting program...")
-        break
-    elif choice == "1":
-        create_card()
-    elif choice == "2":
-        move_card()
-    elif choice == "3":
-        delete_card()
-    elif choice == "4":
-        update_card()
-    elif choice == "5":
-        create_list()
-    else:
-        print("Invalid choice")
+        choice = input("Choose an option: ").strip().lower()
+        if choice in ("0", "quit"):
+            print("Exiting program...")
+            break
+        elif choice == "1":
+            create_card()
+        elif choice == "2":
+            move_card()
+        elif choice == "3":
+            delete_card()
+        elif choice == "4":
+            update_card()
+        elif choice == "5":
+            create_list()
+        else:
+            print("Invalid choice")
+
+
+if __name__ == "__main__":
+    main()
