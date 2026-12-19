@@ -81,6 +81,7 @@ def show_menu():
     print("3. Delete card")
     print("4. Update card")
     print("5. Create list")
+    print("6. Update list")
     print("0. Quit")
 
 
@@ -260,6 +261,32 @@ def create_list():
     print("List created!")
 
 
+# update_list
+# INPUT:
+#   - available lists are shown first, then the user enters the list ID to update
+#   - the user enters the new list title
+# PROCESSING:
+#   - searches for the list matching the entered ID via select_list
+#   - if no list is available or not found (None), exits early
+#   - if found, replaces the list's "title" with the new title
+# OUTPUT:
+#   - prints "List updated" or exits with message from select_list
+def update_list():
+    if not lists:
+        print("No lists available.")
+        return
+
+    show_lists(lists)
+
+    list_to_update = select_list(lists, "update")
+    if list_to_update is None:
+        return
+
+    new_title = get_non_empty_string("Enter new list title: ")
+    list_to_update["title"] = new_title
+    print("List updated")    
+
+
 # main
 # INPUT:
 #   - menu choice entered by the user
@@ -287,9 +314,13 @@ def main():
             update_card()
         elif choice == "5":
             create_list()
+        elif choice == "6":
+            update_list()    
         else:
             print("Invalid choice")
 
 
 if __name__ == "__main__":
     main()
+
+    
