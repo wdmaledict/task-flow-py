@@ -121,6 +121,21 @@ def show_cards(cards):
         print(f"[{card['id']}] [{card['title']}]")
 
 
+# get_next_id
+# INPUT:
+#   - items (list of dictionaries, each containing an "id" key)
+# PROCESSING:
+#   - finds the highest existing "id" in items (0 if empty)
+# OUTPUT:
+#   - returns the next available integer ID (max_id + 1)
+def get_next_id(items):
+    max_id = 0
+    for item in items:
+        if item["id"] > max_id:
+            max_id = item["id"]
+    return max_id + 1
+
+
 # create_card
 # INPUT:
 #   - card title (the user types the title/text for the new card)
@@ -143,14 +158,8 @@ def create_card():
     if target_list is None:
         return
 
-    max_id = 0
-    for card in cards:
-        if card["id"] > max_id:
-            max_id = card["id"]
-
-    new_id = max_id + 1
     new_card = {
-        "id": new_id,
+        "id": get_next_id(cards),
         "title": title,
         "list_id": target_list["id"],
     }
@@ -243,14 +252,8 @@ def update_card():
 def create_list():
     title = get_non_empty_string("Please enter list title: ")
 
-    max_id = 0
-    for column in lists:
-        if column["id"] > max_id:
-            max_id = column["id"]
-
-    new_id = max_id + 1
     new_list = {
-        "id": new_id,
+        "id": get_next_id(lists),
         "title": title,
     }
     lists.append(new_list)
