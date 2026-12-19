@@ -65,6 +65,14 @@ def get_non_empty_string(prompt):
         print("Input cannot be empty.")
 
 
+def get_yes_no(prompt):
+    while True:
+        answer = input(prompt).strip().lower()
+        if answer in ("y", "n"):
+            return answer
+        print("Please enter 'y' or 'n'.")
+
+
 def show_board(lists, cards):
     for column in lists:
         print(column["title"])
@@ -82,6 +90,7 @@ def show_menu():
     print("4. Update card")
     print("5. Create list")
     print("6. Update list")
+    print("7. Delete list")
     print("0. Quit")
 
 
@@ -284,7 +293,48 @@ def update_list():
 
     new_title = get_non_empty_string("Enter new list title: ")
     list_to_update["title"] = new_title
-    print("List updated")    
+    print("List updated")
+
+
+# delete_list
+# INPUT:
+#   - available lists are shown first, then the user selects the list ID to delete
+#   - y/n confirmation from the user
+# PROCESSING:
+#   - checks if lists exist and selects target list via select_list
+#   - asks for y/n confirmation; cancels if "n"
+#   - collects cards where card["list_id"] == list_to_delete["id"] and removes them with cards.remove()
+#   - removes the target list from lists
+# OUTPUT:
+#   - prints cancellation message or confirmation that the list and its cards were deleted
+def delete_list():
+    if not lists:
+        print("No lists available.")
+        return
+
+    show_lists(lists)
+
+    list_to_delete = select_list(lists, "delete")
+    if list_to_delete is None:
+        return
+
+    confirm = get_yes_no(
+        f"Delete '{list_to_delete['title']}' and all its cards? (y/n): "
+    )
+    if confirm == "n":
+        print("Deletion cancelled.")
+        return
+
+    cards_to_delete = []
+    for card in cards:
+        if card["list_id"] == list_to_delete["id"]:
+            cards_to_delete.append(card)
+
+    for card in cards_to_delete:
+        cards.remove(card)
+
+    lists.remove(list_to_delete)
+    print("List deleted.")
 
 
 # main
@@ -315,12 +365,12 @@ def main():
         elif choice == "5":
             create_list()
         elif choice == "6":
-            update_list()    
+            update_list()
+        elif choice == "7":
+            delete_list()
         else:
             print("Invalid choice")
 
 
 if __name__ == "__main__":
     main()
-
-    
