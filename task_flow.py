@@ -1,4 +1,4 @@
-# TASK FLOW (v1) - terminal version
+# TASK FLOW (v2) - terminal version
 
 # FEATURES (v1)
 # - Show board (automatic, before every menu)
@@ -9,9 +9,15 @@
 # - Update card (change title)
 # - Quit
 
-# LATER (future versions)
+# FEATURES (v2)
+# - Input protection for all number inputs (get_int)
+# - Validation: empty title, nonexistent list id
+# - Refactor: move duplicated max_id into one function
+# - Move main loop into main()
 # - Update list
-# - Delete list
+# - Delete list (also deletes its cards, y/n confirmation)
+
+# LATER (future versions)
 # - Move card position within the same list
 
 # DATA (v1)
@@ -42,6 +48,23 @@ cards = [
 ]
 
 
+def get_int(prompt):
+    while True:
+        raw = input(prompt).strip()
+        try:
+            return int(raw)
+        except ValueError:
+            print("Please enter a valid whole number.")
+
+
+def get_non_empty_string(prompt):
+    while True:
+        value = input(prompt).strip()
+        if value:
+            return value
+        print("Input cannot be empty.")
+
+
 def show_board(lists, cards):
     for column in lists:
         print(column["title"])
@@ -62,13 +85,28 @@ def show_menu():
 
 
 def select_card(cards, action):
-    card_id = int(input(f"Enter card number to {action}: "))
+    card_id = get_int(f"Enter card number to {action}: ")
 
     for card in cards:
         if card["id"] == card_id:
             return card
 
     return None
+
+
+def select_list(lists, action):
+    if not lists:
+        print("No lists available.")
+        return None
+
+    while True:
+        list_id = get_int(f"Enter list number to {action}: ")
+
+        for column in lists:
+            if column["id"] == list_id:
+                return column
+
+        print("List is not found")
 
 
 def show_lists(lists):
@@ -93,11 +131,17 @@ def show_cards(cards):
 # OUTPUT:
 #   - prints a confirmation message and displays the updated board
 def create_card():
-    title = input("Please enter card title: ").strip()
+    if not lists:
+        print("No lists available.")
+        return
+
+    title = get_non_empty_string("Please enter card title: ")
 
     show_lists(lists)
 
-    list_id = int(input("Enter list number: "))
+    target_list = select_list(lists, "assign")
+    if target_list is None:
+        return
 
     max_id = 0
     for card in cards:
@@ -108,7 +152,7 @@ def create_card():
     new_card = {
         "id": new_id,
         "title": title,
-        "list_id": list_id,
+        "list_id": target_list["id"],
     }
     cards.append(new_card)
     print("Card created!")
@@ -127,15 +171,17 @@ def move_card():
     show_cards(cards)
 
     card_to_move = select_card(cards, "move")
-
     if card_to_move is None:
         print("Card is not found")
         return
 
     show_lists(lists)
 
-    target_list_id = int(input("Enter target list number: "))
-    card_to_move["list_id"] = target_list_id
+    target_list = select_list(lists, "move to")
+    if target_list is None:
+        return
+
+    card_to_move["list_id"] = target_list["id"]
     print("Card moved")
 
 
@@ -180,9 +226,10 @@ def update_card():
         print("Card is not found")
         return
 
-    new_title = input("Enter new card title: ").strip()
+    new_title = get_non_empty_string("Enter new card title: ")
     card_to_update["title"] = new_title
     print("Card updated")
+
 
 # create_list
 # INPUT:
@@ -194,7 +241,7 @@ def update_card():
 # OUTPUT:
 #   - prints "List created!" and updates lists in place with the new list
 def create_list():
-    title = input("Please enter list title: ").strip()
+    title = get_non_empty_string("Please enter list title: ")
 
     max_id = 0
     for column in lists:
